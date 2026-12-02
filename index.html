@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="Tuneingit — make music your way.">
+  <title>Tuneingit — Music Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tuneingit home">TUNE<span>INGIT</span><small>YOUR MUSIC. YOUR WORLD.</small></a>
+      <button class="avatar" id="profileBtn" aria-label="Profile">T</button>
+    </header>
+    <main>
+      <section class="screen active" id="homeScreen">
+        <p class="eyebrow">WELCOME TO YOUR STUDIO</p>
+        <h1>Make something<br><span class="gradient">amazing.</span></h1>
+        <button class="hero-card" data-go="studio">
+          <span class="eyebrow">YOUR NEXT TRACK STARTS HERE</span>
+          <strong>ENTER THE STUDIO <span>↗</span></strong>
+          <small>Build beats, shape sounds and save your ideas.</small>
+        </button>
+        <div class="section-head"><h2>YOUR WORKSPACE</h2><span class="muted">TOOLS</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="studio"><b>▦</b><strong>Beat maker</strong><small>Build a rhythm</small></button>
+          <button class="tool-card" data-go="songwriter"><b>✧</b><strong>Songwriter</strong><small>Find your words</small></button>
+          <button class="tool-card" data-go="library"><b>♫</b><strong>My projects</strong><small>Your saved music</small></button>
+          <button class="tool-card" data-go="guide"><b>◉</b><strong>Sound lab</strong><small>Shape your sound</small></button>
+        </div>
+        <div class="section-head"><h2>RECENT PROJECTS</h2><button class="text-btn" data-go="library">VIEW ALL</button></div>
+        <div id="recentProjects" class="project-list"><p class="empty">Your saved projects will appear here.</p></div>
+      </section>
+      <section class="screen" id="studioScreen">
+        <div class="screen-title"><div><p class="eyebrow">CREATE SOMETHING NEW</p><h1>Beat studio</h1></div><span class="live-dot">● READY</span></div>
+        <label class="field-label" for="trackName">PROJECT NAME</label>
+        <input id="trackName" class="text-input" maxlength="48" value="Midnight idea" placeholder="Name your track">
+        <div class="tempo-panel">
+          <div><p class="eyebrow">TEMPO</p><strong><span id="bpmValue">120</span><small> BPM</small></strong></div>
+          <div class="tempo-controls"><button id="bpmDown" aria-label="Decrease tempo">−</button><button id="bpmUp" aria-label="Increase tempo">+</button></div>
+        </div>
+        <div class="section-head"><h2>DRUM MACHINE</h2><span class="muted">16-STEP SEQUENCER</span></div>
+        <div class="instrument-tabs" id="trackTabs">
+          <button class="selected" data-track="kick">KICK</button><button data-track="snare">SNARE</button><button data-track="hat">HI-HAT</button><button data-track="clap">CLAP</button>
+        </div>
+        <div class="sequencer-wrap"><div class="step-labels"><span>1</span><span>2</span><span>3</span><span>4</span></div><div id="sequencer" class="sequencer" aria-label="16 step drum sequencer"></div></div>
+        <div class="studio-actions"><button class="button primary" id="playBtn">▶ PLAY BEAT</button><button class="button secondary" id="clearBtn">CLEAR TRACK</button></div>
+        <div class="section-head"><h2>SOUND</h2><span class="muted">BUILT-IN SYNTH</span></div>
+        <div class="sound-panel">
+          <label for="waveform">SYNTH WAVE</label>
+          <select id="waveform" class="text-input"><option value="sawtooth">Sawtooth</option><option value="triangle">Triangle</option><option value="sine">Sine</option><option value="square">Square</option></select>
+          <label for="noteSelect">NOTE</label>
+          <select id="noteSelect" class="text-input"><option value="220">A3</option><option value="246.94">B3</option><option value="261.63">C4</option><option value="293.66">D4</option><option value="329.63">E4</option><option value="392">G4</option></select>
+          <button class="button secondary full" id="playNote">♪ PLAY SYNTH NOTE</button>
+        </div>
+        <button class="button primary full save-btn" id="saveProject">SAVE PROJECT</button>
+        <p class="fine-print">Audio is generated locally in your browser. Keep this page open while playing.</p>
+      </section>
+      <section class="screen" id="songwriterScreen">
+        <p class="eyebrow">WORDS INTO MUSIC</p><h1>Songwriter</h1>
+        <p class="muted intro">Start with a feeling, a story or a phrase. Tuneingit will help you shape a first draft.</p>
+        <label class="field-label" for="songIdea">WHAT'S YOUR SONG ABOUT?</label>
+        <textarea id="songIdea" class="text-input textarea" placeholder="e.g. A late-night drive, new beginnings, missing someone..."></textarea>
+        <div class="two-fields">
+          <div><label class="field-label" for="songMood">MOOD</label><select id="songMood" class="text-input"><option>Confident</option><option>Dreamy</option><option>Heartbroken</option><option>Energetic</option><option>Hopeful</option><option>Dark</option></select></div>
+          <div><label class="field-label" for="songStyle">STYLE</label><select id="songStyle" class="text-input"><option>Pop</option><option>Rap</option><option>R&amp;B</option><option>Dance</option><option>Indie</option><option>Rock</option></select></div>
+        </div>
+        <button class="button primary full" id="writeLyrics">✧ CREATE LYRIC STARTER</button>
+        <div id="lyricsOutput" class="lyrics-output" hidden>
+          <div class="section-head"><h2>YOUR DRAFT</h2><button class="text-btn" id="copyLyrics">COPY</button></div>
+          <textarea id="lyricsText" class="text-input textarea lyrics-area"></textarea>
+          <button class="button secondary full" id="saveLyrics">SAVE TO PROJECTS</button>
+          <p class="fine-print">This is an offline writing assistant, not a connected generative AI model.</p>
+        </div>
+      </section>
+      <section class="screen" id="libraryScreen">
+        <p class="eyebrow">ALL YOUR IDEAS, IN ONE PLACE</p><h1>My projects</h1>
+        <div id="allProjects" class="project-list"><p class="empty">No saved projects yet. Make your first beat in the studio.</p></div>
+      </section>
+      <section class="screen" id="guideScreen">
+        <p class="eyebrow">EXPLORE YOUR SOUND</p><h1>Sound lab</h1>
+        <div class="info-card"><b>01 / Build a groove</b><p>Choose a drum lane, tap the 16 steps to switch hits on or off, then press play. Try kick on 1 and 3, snare on 2 and 4.</p></div>
+        <div class="info-card"><b>02 / Find your tempo</b><p>Use the plus and minus controls to move between slow, laid-back grooves and fast dance rhythms.</p></div>
+        <div class="info-card"><b>03 / Add a synth note</b><p>Choose a waveform and note, then play it to hear a simple synthesized tone.</p></div>
+        <div class="info-card"><b>04 / Keep your ideas</b><p>Save projects to this device. They remain in this browser unless you clear its site data.</p></div>
+        <div class="info-card"><b>Coming next</b><p>Cloud sync, full multi-track recording, audio export and connected AI music generation require additional services and development.</p></div>
+      </section>
+      <section class="screen" id="profileScreen">
+        <p class="eyebrow">YOUR SPACE</p><h1>Settings</h1>
+        <div class="info-card"><b>Tuneingit</b><p>Personal music workspace. Your projects are stored locally on this device.</p></div>
+        <button class="button secondary full" id="exportData">EXPORT PROJECT BACKUP</button>
+        <button class="button danger full" id="clearData">DELETE ALL LOCAL PROJECTS</button>
+        <p class="fine-print">No account or payment is required for this prototype.</p>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-go="home"><span>⌂</span>HOME</button>
+      <button class="nav-item" data-go="studio"><span>▦</span>STUDIO</button>
+      <button class="nav-item" data-go="songwriter"><span>✧</span>WRITE</button>
+      <button class="nav-item" data-go="library"><span>♫</span>PROJECTS</button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
